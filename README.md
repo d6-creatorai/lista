@@ -1,6 +1,6 @@
 # Lista zamówień
 
-Lista kontrolna zamówień (Wojtek, Warzywa, Mięso, Perfect, Dodatki). Ilości i dodane pozycje zapisują się na serwerze Netlify i są wspólne dla wszystkich telefonów.
+Lista kontrolna zamówień podzielona na kategorie (Nabiał / mleko, Puszki / przetwory, Warzywa, Mięso / Ryby, Oleje / tłuszcze, Zbożowe / suche, Inne). Ilości, dodane pozycje i zmiany pozycji (nazwa, kategoria, jednostka, gramatura, krok, minimum – przycisk „zmień”) zapisują się na serwerze Netlify i są wspólne dla wszystkich telefonów.
 
 ## Struktura
 

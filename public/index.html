@@ -13,7 +13,7 @@
   color-scheme:light;
   --bg:#F1F3F2; --surface:#FFFFFF; --ink:#08120F; --muted:#3B4A44; --line:#8E9C96;
   --accent:#1D5FD1; --accent-ink:#FFFFFF; --hl:#FFD43B; --hl-ink:#1F1800;
-  --c-w:#1D5FD1; --c-v:#1B8A3A; --c-m:#C9302C; --c-p:#D9700A; --c-d:#7B3FC4; --on-c:#FFFFFF;
+  --c-nab:#1D5FD1; --c-pus:#C25E00; --c-war:#1B8A3A; --c-mie:#C9302C; --c-ole:#8A6A00; --c-zbo:#7B3FC4; --c-inn:#4A5A54; --on-c:#FFFFFF;
   --ok:#1B8A3A; --warn:#C47F00; --bad:#C9302C;
   --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
   --font-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -24,7 +24,7 @@
     color-scheme:dark;
     --bg:#0E1513; --surface:#16201D; --ink:#E6EEEA; --muted:#B7C6BF; --line:#52635C;
     --accent:#6EA3FF; --accent-ink:#0A1020; --hl:#5A4A0F; --hl-ink:#FFEAA0;
-    --c-w:#6EA3FF; --c-v:#5FD27F; --c-m:#FF7B72; --c-p:#FFA94D; --c-d:#B794F4; --on-c:#0A1020;
+    --c-nab:#6EA3FF; --c-pus:#FFA94D; --c-war:#5FD27F; --c-mie:#FF7B72; --c-ole:#FFD166; --c-zbo:#B794F4; --c-inn:#A7B5AE; --on-c:#0A1020;
     --ok:#5FD27F; --warn:#FFC24D; --bad:#FF7B72;
   }
 }
@@ -32,7 +32,7 @@
   color-scheme:dark;
   --bg:#0E1513; --surface:#16201D; --ink:#E6EEEA; --muted:#B7C6BF; --line:#52635C;
   --accent:#6EA3FF; --accent-ink:#0A1020; --hl:#5A4A0F; --hl-ink:#FFEAA0;
-  --c-w:#6EA3FF; --c-v:#5FD27F; --c-m:#FF7B72; --c-p:#FFA94D; --c-d:#B794F4; --on-c:#0A1020;
+  --c-nab:#6EA3FF; --c-pus:#FFA94D; --c-war:#5FD27F; --c-mie:#FF7B72; --c-ole:#FFD166; --c-zbo:#B794F4; --c-inn:#A7B5AE; --on-c:#0A1020;
   --ok:#5FD27F; --warn:#FFC24D; --bad:#FF7B72;
 }
 *{box-sizing:border-box}
@@ -53,9 +53,9 @@ h1{font-family:var(--font-display);font-weight:700;font-size:30px;letter-spacing
 .sync i{width:9px;height:9px;border-radius:50%;background:var(--warn);display:block}
 .sync[data-s="ok"] i{background:var(--ok)}
 .sync[data-s="offline"] i{background:var(--bad)}
-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px;padding:6px 0 10px;border-bottom:4px solid var(--accent)}
-.tab{position:relative;display:flex;align-items:center;justify-content:center;padding:11px 2px;border:2px solid var(--tc);
-  background:color-mix(in srgb,var(--tc) 16%,var(--surface));color:var(--ink);border-radius:4px;font-weight:700;font-size:14px;white-space:nowrap;min-width:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;padding:6px 0 10px;border-bottom:4px solid var(--accent)}
+.tab{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;min-height:46px;padding:6px 3px;border:2px solid var(--tc);
+  background:color-mix(in srgb,var(--tc) 16%,var(--surface));color:var(--ink);border-radius:4px;font-weight:700;font-size:13px;min-width:0}
 .tab[aria-selected="true"]{background:var(--tc);color:var(--on-c)}
 .badge{position:absolute;top:-8px;right:-4px;font-family:var(--font-mono);font-size:12px;font-weight:600;min-width:20px;padding:1px 5px;border-radius:10px;background:var(--hl);color:var(--hl-ink);border:2px solid var(--ink);text-align:center;line-height:1.2}
 
@@ -74,8 +74,17 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   border-radius:4px;background:var(--bg);color:var(--muted);padding:0}
 .row.on .q{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .row.on{background:color-mix(in srgb,var(--accent) 12%,var(--surface));box-shadow:inset 6px 0 0 var(--accent)}
-.u{width:42px;font-size:13px;font-weight:600;color:var(--ink);font-family:var(--font-mono);text-align:left;padding-left:2px}
-.del{border:0;background:transparent;color:var(--bad);font-size:13px;font-weight:700;padding:4px 0;text-decoration:underline}
+.u{min-width:36px;max-width:58px;overflow-wrap:anywhere;font-size:12px;font-weight:600;color:var(--ink);font-family:var(--font-mono);text-align:left;padding-left:2px}
+.del{border:0;background:transparent;color:var(--bad);font-size:13px;font-weight:700;padding:6px 0;text-decoration:underline}
+.del.edit{color:var(--accent)}
+.acts{display:flex;flex-wrap:wrap;gap:16px}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.mbox{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--surface);border:3px solid var(--accent);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mbox h3{font-family:var(--font-display);font-size:24px;text-transform:uppercase;letter-spacing:.03em;margin:0;color:var(--accent);overflow-wrap:anywhere}
+.mbox label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.mbox input,.mbox select{height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:16px;font-weight:600}
+.mrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
 
 .add{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .add input,.add select{height:44px;border:2px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);padding:0 10px;font:inherit}
@@ -153,7 +162,6 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
       </div>
     </div>
     <nav id="tabs" role="tablist"></nav>
-    <div class="meter-box" data-meter></div>
   </header>
   <main id="list"></main>
 </div>
@@ -182,6 +190,27 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   <div class="note" id="pricesNote"></div>
 </section>
 
+<div class="modal" id="editModal" hidden>
+  <form class="mbox" id="editForm" autocomplete="off">
+    <h3 id="editTitle">Zmień</h3>
+    <label>Nazwa<input id="eN" maxlength="80" required></label>
+    <label>Kategoria<select id="eCat"></select></label>
+    <div class="mrow2">
+      <label>Jednostka<select id="eU"></select></label>
+      <label>Gramatura / opakowanie<input id="eG" maxlength="30" placeholder="np. 400 g"></label>
+    </div>
+    <div class="mrow2">
+      <label>Krok (+ / −)<input id="eS" inputmode="decimal"></label>
+      <label>Minimum<input id="eM" inputmode="decimal" placeholder="brak"></label>
+    </div>
+    <div class="mbtns">
+      <button type="button" class="btn ghost" id="eReset">Domyślne</button>
+      <button type="button" class="btn" id="eCancel">Anuluj</button>
+      <button type="submit" class="btn primary">Zapisz</button>
+    </div>
+  </form>
+</div>
+
 <div class="bar" id="bar">
   <div class="count"><span id="barTab">Wojtek</span><br><b id="total">0</b> poz. <span id="barSum"></span></div>
   <div style="display:flex;gap:8px">
@@ -194,41 +223,53 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
 (function(){
   var KEY="lista-zamowien-v2", API="/api/state";
 
-  /* ---------- Dane produktów (z kartki "Lista kontrolna – minimalne ilości") ---------- */
-  function I(n,m,u,s,note){return {n:n,m:(m==null?null:m),u:u||"szt.",s:s||1,note:note||""};}
+  /* ---------- Kategorie ---------- */
   var TABS=[
-    {id:"w",name:"Wojtek",sub:"1. Nabiał / tłuszcze",groups:[{h:null,items:[
-      I("Halloumi",3),I("Mozzarella",2),I("Jogurty",4),I("Śmietana 18%",2),I("Śmietana 30%",2),I("Mleko",4),
-      I("Ser cheddar tarty",1),I("Twaróg",3),I("Masło",10),I("Dżem truskawkowy"),I("Smalec",4),
-      I("Boczek",2,"szt.",1,"1 podwójne opakowanie maks"),I("Feta",2),
-      I("Skyr waniliowy",2),I("Skyr naturalny",2),I("Serek waniliowy",4),I("Olej rzepakowy",8),
-      I("Parmezan",1),I("Musztarda",10),I("Mleko kokosowe",5),I("Mleko owsiane",2)
-    ]}]},
-    {id:"v",name:"Warzywa",sub:"2. Warzywa (Michał)",groups:[
-      {h:null,items:[
-        I("Rukola",2),I("Mix sałat",6),I("Kapusta pekińska",1),I("Ogórki świeże",10),I("Papryka",3),I("Rzodkiewka",2),
-        I("Kiełki",2),I("Pomidorki koktajlowe",3),I("Pomidor malinowy",2),I("Cebula czerwona",3),
-        I("Cebula biała",1,"kg",1,"ok. 10 szt."),I("Jajka rozm. M",30),I("Biała kapusta",2),I("Lodowa",1),
-        I("Marchewka",10,"szt.",1,"ok. 10 szt."),I("Koperek",3),I("Czosnek obrany",1,"paczka",1),
-        I("Ziemniaki",2,"worki",1,"worek = 30 kg"),I("Awokado",2,"szt.",1,"sprawdź zamrażarkę"),
-        I("Bazylia",1,"doniczka",1),I("Cukinia",2),I("Szpinak świeży",2),I("Szczypiorek",1)
-      ]},
-      {h:"Owoce",items:[
-        I("Borówki",250,"g",250),I("Nektarynka",2),I("Śliwki",8),I("Pomarańcze",4),I("Cytryny",15),
-        I("Winogrona ciemne",200,"g",200,"1 kiść")
-      ]}
-    ]},
-    {id:"m",name:"Mięso",sub:"Mięso",groups:[{h:null,items:[
-      I("Filet z kurczaka",20,"kg",5),I("Schab",10,"kg",5),I("Karkówka wieprzowa",20,"kg",5)
-    ]}]},
-    {id:"p",name:"Perfect",sub:"3. Produkty suche / puszki",groups:[{h:null,items:[
-      I("Cukier"),I("Sól"),I("Mąka"),I("Fasola biała/czerwona"),I("Ciecierzyca"),I("Soczewica"),
-      I("Ryż",4,"kg"),I("Kasza gryczana",4,"kg"),I("Kasza jęczmienna",2,"kg"),I("Kasza orkiszowa",2,"kg"),
-      I("Cukier w saszetkach")
-    ]}]},
-    {id:"d",name:"Dodatki",sub:"4. Dodatki / serwis (inf. do Doroty)",groups:[{h:null,items:[
-      I("Serwetki"),I("Kawa"),I("Herbata")
-    ]}]}
+    {id:"nab",name:"Nabiał / mleko",sub:"Nabiał / mleko"},
+    {id:"pus",name:"Puszki / przetwory",sub:"Puszki / przetwory"},
+    {id:"war",name:"Warzywa",sub:"Warzywa"},
+    {id:"mie",name:"Mięso / Ryby",sub:"Mięso / Ryby"},
+    {id:"ole",name:"Oleje / tłuszcze",sub:"Oleje / tłuszcze"},
+    {id:"zbo",name:"Zbożowe / suche",sub:"Zbożowe / suche"},
+    {id:"inn",name:"Inne",sub:"Inne (serwis)"}
+  ];
+
+  /* ---------- Dane produktów (z kartki "Lista kontrolna – minimalne ilości") ----------
+     old = dawna zakładka (zostaje w identyfikatorze, żeby ilości i ceny zapisane wcześniej się nie zgubiły),
+     cat = nowa kategoria, grp = podgrupa w kategorii. */
+  function A(old,cat,grp,n,m,u,s,note){return {old:old,cat:cat,grp:grp,n:n,m:(m==null?null:m),u:u||"szt.",s:s||1,note:note||""};}
+  var ITEMS=[
+    /* Wojtek */
+    A("w","nab",null,"Halloumi",3),A("w","nab",null,"Mozzarella",2),A("w","nab",null,"Jogurty",4),
+    A("w","nab",null,"Śmietana 18%",2),A("w","nab",null,"Śmietana 30%",2),A("w","nab",null,"Mleko",4),
+    A("w","nab",null,"Ser cheddar tarty",1),A("w","nab",null,"Twaróg",3),A("w","nab",null,"Masło",10),
+    A("w","pus",null,"Dżem truskawkowy"),A("w","ole",null,"Smalec",4),
+    A("w","mie",null,"Boczek",2,"szt.",1,"1 podwójne opakowanie maks"),A("w","nab",null,"Feta",2),
+    A("w","nab",null,"Skyr waniliowy",2),A("w","nab",null,"Skyr naturalny",2),A("w","nab",null,"Serek waniliowy",4),
+    A("w","ole",null,"Olej rzepakowy",8),A("w","nab",null,"Parmezan",1),A("w","pus",null,"Musztarda",10),
+    A("w","nab",null,"Mleko kokosowe",5),A("w","nab",null,"Mleko owsiane",2),
+    /* Warzywa */
+    A("v","war",null,"Rukola",2),A("v","war",null,"Mix sałat",6),A("v","war",null,"Kapusta pekińska",1),
+    A("v","war",null,"Ogórki świeże",10),A("v","war",null,"Papryka",3),A("v","war",null,"Rzodkiewka",2),
+    A("v","war",null,"Kiełki",2),A("v","war",null,"Pomidorki koktajlowe",3),A("v","war",null,"Pomidor malinowy",2),
+    A("v","war",null,"Cebula czerwona",3),A("v","war",null,"Cebula biała",1,"kg",1,"ok. 10 szt."),
+    A("v","nab",null,"Jajka rozm. M",30),A("v","war",null,"Biała kapusta",2),A("v","war",null,"Lodowa",1),
+    A("v","war",null,"Marchewka",10,"szt.",1,"ok. 10 szt."),A("v","war",null,"Koperek",3),
+    A("v","war",null,"Czosnek obrany",1,"paczka",1),A("v","war",null,"Ziemniaki",2,"worki",1,"worek = 30 kg"),
+    A("v","war",null,"Awokado",2,"szt.",1,"sprawdź zamrażarkę"),A("v","war",null,"Bazylia",1,"doniczka",1),
+    A("v","war",null,"Cukinia",2),A("v","war",null,"Szpinak świeży",2),A("v","war",null,"Szczypiorek",1),
+    A("v","war","Owoce","Borówki",250,"g",250),A("v","war","Owoce","Nektarynka",2),A("v","war","Owoce","Śliwki",8),
+    A("v","war","Owoce","Pomarańcze",4),A("v","war","Owoce","Cytryny",15),
+    A("v","war","Owoce","Winogrona ciemne",200,"g",200,"1 kiść"),
+    /* Mięso */
+    A("m","mie",null,"Filet z kurczaka",20,"kg",5),A("m","mie",null,"Schab",10,"kg",5),A("m","mie",null,"Karkówka wieprzowa",20,"kg",5),
+    /* Perfect */
+    A("p","zbo",null,"Cukier"),A("p","zbo",null,"Sól"),A("p","zbo",null,"Mąka"),A("p","zbo",null,"Fasola biała/czerwona"),
+    A("p","zbo",null,"Ciecierzyca"),A("p","zbo",null,"Soczewica"),A("p","zbo",null,"Ryż",4,"kg"),
+    A("p","zbo",null,"Kasza gryczana",4,"kg"),A("p","zbo",null,"Kasza jęczmienna",2,"kg"),
+    A("p","zbo",null,"Kasza orkiszowa",2,"kg"),A("p","zbo",null,"Cukier w saszetkach"),
+    /* Dodatki */
+    A("d","inn",null,"Serwetki"),A("d","inn",null,"Kawa"),A("d","inn",null,"Herbata")
   ];
   function slug(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
   /* Szacunkowe niskie ceny hurtowe w zł za jednostkę z listy (przy gramach: za 100 g).
@@ -249,15 +290,34 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
     "Serwetki":8,"Kawa":55,"Herbata":14
   };
   var DEFID={};
-  TABS.forEach(function(t){t.groups.forEach(function(g){g.items.forEach(function(it){it.id=t.id+":"+slug(it.n);if(DEF[it.n]!=null)DEFID[it.id]=DEF[it.n];});});});
+  ITEMS.forEach(function(it){it.id=it.old+":"+slug(it.n);if(DEF[it.n]!=null)DEFID[it.id]=DEF[it.n];});
 
-  /* Alfabetycznie (polskie litery) w każdej grupie */
+  /* Alfabetycznie (polskie litery) */
   function byName(a,b){return a.n.localeCompare(b.n,"pl",{sensitivity:"base"});}
-  TABS.forEach(function(t){t.groups.forEach(function(g){g.items.sort(byName);});});
+  var CATIDS={};TABS.forEach(function(t){CATIDS[t.id]=1;});
+  var UNITS=["szt.","kg","g","l","ml","opak.","puszka","słoik","butelka","paczka","worek","doniczka"];
+
+  /* Pozycje dodane ręcznie w starych zakładkach nie mają nowej kategorii: zgadujemy ją po nazwie.
+     Zawsze można ją zmienić przyciskiem „zmień”. */
+  var GUESS=[
+    ["ole",["olej","oliw","tłuszcz","smalec","margaryn"]],
+    ["mie",["mięs","kurcz","schab","karków","wieprz","wołow","szynk","kiełbas","boczek","ryb","łosoś","losos","dorsz","indyk","kaczk","filet","mielon"]],
+    ["nab",["mleko","mlek","ser ","serek","jogurt","śmietan","masło","twar","jaj","skyr","kefir","maślank","feta","mozz","parmez"]],
+    ["war",["warzyw","pomidor","ogór","cebul","marchew","ziemni","sałat","kapust","papryk","czosnek","szpinak","cytryn","jabł","banan","owoc","pietrusz","seler","brokuł","kalafior","bazyli","koper","burak","dyni","rukol","awokado","cukini"]],
+    ["pus",["puszk","konserw","przetw","dżem","dzem","ketchup","musztard","majonez","sos","kiszon","marynow","koncentrat","passata","groszek","kukurydz"]],
+    ["zbo",["mąk","cukier","sól","ryż","kasz","makaron","płatki","fasol","ciecierz","soczew","bułka tarta"]]
+  ];
+  function guess(name){
+    var s=String(name).toLowerCase()+" ";
+    for(var i=0;i<GUESS.length;i++){
+      for(var j=0;j<GUESS[i][1].length;j++){if(s.indexOf(GUESS[i][1][j])>=0)return GUESS[i][0];}
+    }
+    return "inn";
+  }
 
   /* ---------- Stan: q[id]=[ilość,czas], c[id]={tab,n,u,t,del} ---------- */
-  var state={q:{},c:{},p:{}};
-  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.q&&p.c){state=p;state.p=state.p||{};}}}catch(e){}
+  var state={q:{},c:{},p:{},o:{}};
+  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.q&&p.c){state=p;state.p=state.p||{};state.o=state.o||{};}}}catch(e){}
   function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 
   var cur=TABS[0].id;
@@ -268,15 +328,39 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   function qty(id){return state.q[id]?state.q[id][0]:0;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 
-  function allItems(t){
-    var out=[];t.groups.forEach(function(g){out=out.concat(g.items);});
-    var cs=[];
-    Object.keys(state.c).forEach(function(k){
-      var c=state.c[k];
-      if(c.tab===t.id&&!c.del)cs.push({id:k,n:c.n,m:null,u:c.u,s:c.u==="g"?100:1,note:"",custom:true,t:c.t});
+  /* Pozycja po zmianach (state.o[id] = własne ustawienia: nazwa, jednostka, krok, gramatura, minimum, kategoria) */
+  function ov(id){var o=state.o[id];return (o&&!o.x)?o:null;}
+  function build(b){
+    var o=ov(b.id);
+    if(o){
+      if(o.n)b.n=o.n;
+      if(o.u)b.u=o.u;
+      if(o.s>0)b.s=o.s;
+      if(typeof o.g==="string")b.g=o.g;
+      if(o.m===null||typeof o.m==="number")b.m=o.m;
+      if(o.cat&&CATIDS[o.cat])b.cat=o.cat;
+    }
+    return b;
+  }
+  function entries(){
+    var out=ITEMS.map(function(it){
+      return build({id:it.id,n:it.n,m:it.m,u:it.u,s:it.s,g:"",note:it.note,cat:it.cat,grp:it.grp,custom:false});
     });
-    cs.sort(byName);
-    return out.concat(cs);
+    Object.keys(state.c).forEach(function(k){
+      var c=state.c[k];if(c.del)return;
+      out.push(build({id:k,n:c.n,m:null,u:c.u,s:c.u==="g"?100:1,g:"",note:"",cat:CATIDS[c.tab]?c.tab:guess(c.n),grp:null,custom:true}));
+    });
+    return out;
+  }
+  function allItems(t){
+    var all=entries().filter(function(i){return i.cat===t.id;});
+    var base=all.filter(function(i){return !i.custom;}).sort(function(a,b){
+      var ga=a.grp||"",gb=b.grp||"";
+      if(ga!==gb)return ga?(gb?ga.localeCompare(gb,"pl"):1):-1;
+      return byName(a,b);
+    });
+    var cs=all.filter(function(i){return i.custom;}).sort(byName);
+    return base.concat(cs);
   }
   function tabCount(t){return allItems(t).filter(function(i){return qty(i.id)>0;}).length;}
 
@@ -289,12 +373,16 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   /* ---------- Rysowanie ---------- */
   function rowHtml(it){
     var q=qty(it.id);
-    var hint=[];if(it.m!=null)hint.push("min "+fmt(it.m)+" "+it.u);if(it.note)hint.push(it.note);
+    var hint=[];
+    if(it.g)hint.push(it.g);
+    if(it.m!=null)hint.push("min "+fmt(it.m)+" "+it.u);
+    if(it.note)hint.push(it.note);
     var pr=priceOf(it.id);if(pr!=null)hint.push(zl(pr)+" / "+(it.u==="g"?"100 g":it.u)+(isEst(it.id)?" szac.":""));
     return '<div class="row'+(q>0?' on':'')+'" data-id="'+esc(it.id)+'" data-s="'+it.s+'">'+
       '<div class="info"><div class="name">'+esc(it.n)+'</div>'+
       (hint.length?'<div class="hint">'+esc(hint.join(" · "))+'</div>':'')+
-      (it.custom?'<button class="del" data-act="del">usuń pozycję</button>':'')+'</div>'+
+      '<div class="acts"><button class="del edit" data-act="edit">zmień</button>'+
+      (it.custom?'<button class="del" data-act="del">usuń pozycję</button>':'')+'</div></div>'+
       '<div class="step"><button class="b" data-act="minus" aria-label="Mniej: '+esc(it.n)+'">−</button>'+
       '<input class="q" inputmode="decimal" aria-label="Ilość: '+esc(it.n)+'" value="'+(q?fmt(q):'0')+'">'+
       '<button class="b" data-act="plus" aria-label="Więcej: '+esc(it.n)+'">+</button>'+
@@ -310,14 +398,19 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   function renderList(){
     var t=curTab();
     var html='<div class="tab-sub">'+esc(t.sub)+'</div>';
-    t.groups.forEach(function(g){
-      if(g.h)html+='<h2>'+esc(g.h)+'</h2>';
-      html+='<div class="rows">'+g.items.map(rowHtml).join("")+'</div>';
+    var its=allItems(t),names=[],byGrp={};
+    its.filter(function(i){return !i.custom;}).forEach(function(i){
+      var k=i.grp||"";if(!byGrp[k]){byGrp[k]=[];names.push(k);}byGrp[k].push(i);
     });
-    var cs=allItems(t).filter(function(i){return i.custom;});
+    names.forEach(function(k){
+      if(k)html+='<h2>'+esc(k)+'</h2>';
+      html+='<div class="rows">'+byGrp[k].map(rowHtml).join("")+'</div>';
+    });
+    var cs=its.filter(function(i){return i.custom;});
     if(cs.length)html+='<h2>Dodane ręcznie</h2><div class="rows">'+cs.map(rowHtml).join("")+'</div>';
+    if(!its.length)html+='<div class="empty">Brak pozycji w tej kategorii.</div>';
     html+='<form class="add" id="addForm"><input id="newName" placeholder="Dodaj własną pozycję" autocomplete="off" maxlength="80">'+
-      '<select id="newUnit" aria-label="Jednostka"><option>szt.</option><option>kg</option><option>g</option><option>opak.</option></select>'+
+      '<select id="newUnit" aria-label="Jednostka">'+UNITS.map(function(u){return '<option>'+esc(u)+'</option>';}).join("")+'</select>'+
       '<button class="btn" type="submit">Dodaj</button></form>';
     $("list").innerHTML=html;
   }
@@ -340,6 +433,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   $("list").addEventListener("click",function(e){
     var b=e.target.closest("button[data-act]");if(!b)return;
     var row=b.closest(".row"),id=row.getAttribute("data-id"),act=b.getAttribute("data-act");
+    if(act==="edit"){openEdit(id);return;}
     if(act==="del"){
       var c=state.c[id];if(c){state.c[id]={tab:c.tab,n:c.n,u:c.u,t:Date.now(),del:true};}
       setQty(id,0);renderAll();return;
@@ -385,6 +479,40 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
     clearTimer=setTimeout(resetClear,3000);
   });
 
+  /* ---------- Zmiana pozycji: nazwa, kategoria, jednostka, gramatura, krok, minimum ---------- */
+  var editId=null;
+  function num(v){return parseFloat(String(v).replace(",",".").trim());}
+  function openEdit(id){
+    var it=entries().filter(function(i){return i.id===id;})[0];if(!it)return;
+    editId=id;
+    $("editTitle").textContent="Zmień: "+it.n;
+    $("eN").value=it.n;
+    $("eCat").innerHTML=TABS.map(function(t){return '<option value="'+t.id+'"'+(t.id===it.cat?' selected':'')+'>'+esc(t.name)+'</option>';}).join("");
+    var us=UNITS.slice();if(us.indexOf(it.u)<0)us.unshift(it.u);
+    $("eU").innerHTML=us.map(function(u){return '<option'+(u===it.u?' selected':'')+'>'+esc(u)+'</option>';}).join("");
+    $("eG").value=it.g||"";$("eS").value=fmt(it.s);$("eM").value=it.m==null?"":fmt(it.m);
+    $("editModal").hidden=false;$("eN").focus();
+  }
+  function closeEdit(){$("editModal").hidden=true;editId=null;}
+  $("editForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!editId)return;
+    var n=$("eN").value.trim();if(!n)return;
+    var s=num($("eS").value);if(!(s>0))s=1;
+    var mr=$("eM").value.trim(),m=mr===""?null:num(mr);
+    if(m!==null&&!(m>=0))m=null;
+    state.o[editId]={n:n,u:$("eU").value,s:s,g:$("eG").value.trim().slice(0,30),m:m,cat:$("eCat").value,t:Date.now()};
+    saveLocal();schedulePush();closeEdit();renderAll();
+  });
+  $("eReset").addEventListener("click",function(){
+    if(!editId)return;
+    state.o[editId]={x:true,t:Date.now()};
+    saveLocal();schedulePush();closeEdit();renderAll();
+  });
+  $("eCancel").addEventListener("click",closeEdit);
+  $("editModal").addEventListener("click",function(e){if(e.target===$("editModal"))closeEdit();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("editModal").hidden)closeEdit();});
+
   /* ---------- Ceny ---------- */
   function factor(it){return it.u==="g"?100:1;}
   function priceOf(id){var e=state.p[id];if(e)return e[0];return DEFID[id]!=null?DEFID[id]:null;}
@@ -426,7 +554,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   function linesOf(t){return allItems(t).filter(function(i){return qty(i.id)>0;});}
   function tabText(t){
     var out=[t.name.toUpperCase()+" – "+today()];
-    linesOf(t).forEach(function(i){out.push("- "+i.n+" — "+fmt(qty(i.id))+" "+i.u);});
+    linesOf(t).forEach(function(i){out.push("- "+i.n+(i.g?" ("+i.g+")":"")+" — "+fmt(qty(i.id))+" "+i.u);});
     return out.join("\n");
   }
   function allText(){
@@ -441,7 +569,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
         '<button class="btn small" data-copy="'+t.id+'">Kopiuj</button></div>'+
         '<div class="meta">'+today()+' · pozycji: '+its.length+'</div>';
       its.forEach(function(i){
-        h+='<div class="line"><span>'+esc(i.n)+(i.note?'<small>'+esc(i.note)+'</small>':'')+'</span><span>'+fmt(qty(i.id))+' '+esc(i.u)+'</span></div>';
+        h+='<div class="line"><span>'+esc(i.n)+(i.g?' · '+esc(i.g):'')+(i.note?'<small>'+esc(i.note)+'</small>':'')+'</span><span>'+fmt(qty(i.id))+' '+esc(i.u)+'</span></div>';
       });
       h+='</div>';
     });
@@ -523,7 +651,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
   function schedulePush(){clearTimeout(pushTimer);setStatus("pending");pushTimer=setTimeout(sync,500);}
 
   function diffUp(srv){
-    var up={q:{},c:{},p:{}},any=false;
+    var up={q:{},c:{},p:{},o:{}},any=false;
     Object.keys(state.q).forEach(function(id){
       var e=state.q[id],s=srv.q[id];
       if(s?e[1]>s[1]:e[0]>0){up.q[id]=e;any=true;}
@@ -535,6 +663,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
     Object.keys(state.p).forEach(function(id){
       var e=state.p[id],s=srv.p[id];
       if(s?e[1]>s[1]:e[0]!=null){up.p[id]=e;any=true;}
+    });
+    Object.keys(state.o).forEach(function(id){
+      var e=state.o[id],s=srv.o[id];
+      if(s?e.t>s.t:!e.x){up.o[id]=e;any=true;}
     });
     return any?up:null;
   }
@@ -552,6 +684,10 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
       var s=srv.p[id],e=state.p[id];
       if(!e||s[1]>e[1]){state.p[id]=s;if(!e||e[0]!==s[0])changed=true;}
     });
+    Object.keys(srv.o).forEach(function(id){
+      var s=srv.o[id],e=state.o[id];
+      if(!e||s.t>e.t){state.o[id]=s;changed=true;}
+    });
     return changed;
   }
   function typing(){
@@ -562,7 +698,7 @@ h2{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing
     if(typing()){pendingRender=true;return;}
     pendingRender=false;renderAll();if(!$("sheetView").hidden)renderSheet();if(!$("pricesView").hidden)renderPrices();
   }
-  function norm(x){return {q:(x&&x.q)||{},c:(x&&x.c)||{},p:(x&&x.p)||{}};}
+  function norm(x){return {q:(x&&x.q)||{},c:(x&&x.c)||{},p:(x&&x.p)||{},o:(x&&x.o)||{}};}
 
   async function sync(){
     if(syncing){again=true;return;}
